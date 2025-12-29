@@ -1,0 +1,85 @@
+# myproject/settings.py
+from pathlib import Path
+import os
+
+# Base directory (points to the outer project folder)
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+SECRET_KEY = 'django-insecure-1234567890'   # test key
+
+DEBUG = True
+
+ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+
+    'mainapp',
+]
+
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+
+ROOT_URLCONF = 'myproject.urls'
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        # Optional: project-level templates folder (if you use it)
+        'DIRS': [ BASE_DIR / "templates" ],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+
+WSGI_APPLICATION = 'myproject.wsgi.application'
+
+# ---------- DATABASE ----------
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / "db.sqlite3",
+    }
+}
+# ------------------------------
+
+# ---------------- STATIC FILES ---------------- #
+STATIC_URL = '/static/'
+
+# Let Django auto-discover app/static folders (recommended for development).
+# If you prefer an explicit path, replace this block with a correct STATICFILES_DIRS entry.
+# Example explicit (only if you know exact layout): 
+# STATICFILES_DIRS = [ BASE_DIR / "myproject" / "mainapp" / "static" ]
+
+# Optional: where collectstatic will place files for production (not used by runserver)
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# ------------------------------------------------ #
+
+# Internationalization (defaults)
+LANGUAGE_CODE = 'en-us'
+TIME_ZONE = 'UTC'
+USE_I18N = True
+USE_TZ = True
+
+# Default primary key field type
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
